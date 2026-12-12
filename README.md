@@ -1,11 +1,11 @@
 
-# 🫀 CardioSense AI – Explainable Cardiovascular Disease Risk Prediction
+#  CardioSense AI – Explainable Cardiovascular Disease Risk Prediction
 
 An AI-powered cardiovascular disease risk prediction system that combines Machine Learning with Explainable AI (XAI) to estimate individual cardiovascular risk and provide insights into the factors influencing predictions.
 
 ---
 
-## 📌 About the Project
+##  About the Project
 
 CardioSense AI is an academic machine learning project designed to support early cardiovascular disease risk assessment using clinical and metabolic health indicators.
 
@@ -13,7 +13,7 @@ The system uses a hybrid ensemble-based prediction approach to estimate cardiova
 
 The application provides an interactive interface through which users can enter health-related parameters and explore prediction results.
 
-## ✨ Key Features
+##  Key Features
 
 - **Cardiovascular Risk Prediction:** Estimates cardiovascular disease risk using trained machine learning models.
 - **Ensemble Learning:** Uses a five-model ensemble prediction approach.
@@ -23,7 +23,7 @@ The application provides an interactive interface through which users can enter 
 - **Interactive Dashboard:** Provides a user-friendly interface built using Streamlit.
 - **Methodology:** Includes dedicated sections explaining the models, prediction process, and methodology.
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -35,7 +35,7 @@ The application provides an interactive interface through which users can enter 
 | Machine Learning Utilities | Scikit-learn |
 | Development Environment | Google Colab, Python |
 
-## ⚙️ System Workflow
+##  System Workflow
 
 1. **Data Collection:** Uses cardiovascular health-related clinical and metabolic features.
 2. **Data Preprocessing:** Handles missing values, scaling, and feature preparation.
@@ -44,7 +44,7 @@ The application provides an interactive interface through which users can enter 
 5. **Explainability:** Uses SHAP to identify the contribution of individual features.
 6. **Visualization:** Presents prediction results and explanations through the Streamlit application.
 
-## 🧠 Explainable AI (XAI)
+##  Explainable AI (XAI)
 
 One of the main objectives of CardioSense AI is to make machine learning predictions more understandable.
 
@@ -54,7 +54,7 @@ The project integrates SHAP to provide:
 - **Individual Prediction Explanations:** Identifies which factors contribute to a particular prediction.
 - **Visual Explanations:** Improves the interpretability of model outputs.
 
-## 📊 Application Modules
+##  Application Modules
 
 | Module | Description |
 |---|---|
@@ -64,7 +64,7 @@ The project integrates SHAP to provide:
 | Explainability | Displays feature importance and individual prediction explanations. |
 | Methodology | Explains the overall workflow and implementation approach. |
 
-## 🚀 Installation and Execution
+##  Installation and Execution
 
 ### Prerequisites
 
@@ -101,13 +101,13 @@ Open the local URL displayed in your terminal to access the application.
 
 **Note:** The project uses scikit-learn 1.6.1 for compatibility with its saved preprocessing objects.
 
-## 🎯 Project Objective
+## Project Objective
 
 The primary objective of CardioSense AI is to explore how Machine Learning and Explainable Artificial Intelligence can be combined to support cardiovascular disease risk assessment.
 
 By providing both predictions and explanations, the project aims to improve the transparency and interpretability of AI-based healthcare applications.
 
-## ⚠️ Disclaimer
+##  Disclaimer
 
 CardioSense AI is developed for academic and educational purposes only. Its predictions are not a substitute for professional medical advice, clinical diagnosis, or treatment.
 
