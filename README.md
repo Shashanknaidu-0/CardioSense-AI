@@ -1,118 +1,118 @@
-# CardioSense AI — Explainable Cardiovascular Disease Risk Prediction
 
-## What changed in this pass
+# 🫀 CardioSense AI – Explainable Cardiovascular Disease Risk Prediction
 
-The existing prediction engine (`app/predictor.py`) was **not modified** —
-same models, same weights, same thresholds, same feature engineering.
+An AI-powered cardiovascular disease risk prediction system that combines Machine Learning with Explainable AI (XAI) to estimate individual cardiovascular risk and provide insights into the factors influencing predictions.
 
-- **Fixed a crash-on-launch bug**: `st.set_page_config()` was not the
-  first Streamlit command in `app.py` — `load_predictor()` (wrapped
-  in `@st.cache_resource`, which itself issues Streamlit commands)
-  ran before it. This raised
-  `StreamlitSetPageConfigMustBeFirstCommandError` on every launch.
-  Fixed by moving `set_page_config()` to the very top of the file.
-  (This bug pre-dated this pass — it was already present in the
-  original `app.py` order, just hadn't been triggered on a run yet.)
-- **Fixed a version-pinning issue**: `preprocessing/imputer.pkl` and
-  `preprocessing/scaler.pkl` were pickled with **scikit-learn
-  1.6.1**. `requirements.txt` previously allowed any `scikit-learn
-  >= 1.4`, so `pip install` could silently leave a newer,
-  incompatible scikit-learn in place, causing
-  `AttributeError: 'SimpleImputer' object has no attribute
-  '_fill_dtype'` at prediction time. `requirements.txt` now pins
-  `scikit-learn==1.6.1` exactly. If you need a newer scikit-learn,
-  you'll need to re-fit and re-save both `.pkl` files with that
-  version.
-- Fixed a bug in the Risk Calculator results section: it was reading
-  `result["risk_probability"]`, `result["individual_predictions"]` and
-  `result["threshold_decisions"]`, but `predictor.predict()` actually
-  returns `probability`, `models` and `decisions`. This would raise a
-  `KeyError` on every real prediction. Now fixed and rendered as a
-  clean risk gauge, per-model cards, and threshold cards.
-- Removed a leftover duplicate/stub HTML block that rendered after
-  the real Risk Calculator page ("The actual CardioSense AI
-  prediction interface will be connected here next.").
-- Trimmed navigation to the 5 requested pages (removed **Dataset**
-  and **About**; renamed **AI Model** → **AI Models**).
-- Built out **AI Models**, **Explainability**, and **Methodology**,
-  which were previously `st.info()` placeholders.
-- Added `app/explainability.py` — a new module (predictor.py
-  untouched) that adds:
-  - **Global feature importance**: real gain-based importance read
-    directly from the trained LightGBM/XGBoost boosters (no
-    fabrication, no extra training).
-  - **Individual prediction explanation**: real SHAP values via
-    `shap.KernelExplainer`, treating the full 5-model ensemble as
-    the function being explained, with a background reference
-    patient built from the *actual* stored `StandardScaler.mean_`
-    (real NHANES-derived cohort averages) — not invented data.
-- Added `requirements.txt` and `.streamlit/config.toml` (hides the
-  deploy/menu toolbar reliably, sets the light theme).
+---
 
-## A cosmetic (harmless) console error you may still see
+## 📌 About the Project
 
+CardioSense AI is an academic machine learning project designed to support early cardiovascular disease risk assessment using clinical and metabolic health indicators.
+
+The system uses a hybrid ensemble-based prediction approach to estimate cardiovascular disease risk. Along with generating predictions, it focuses on model transparency by explaining the factors contributing to individual predictions.
+
+The application provides an interactive interface through which users can enter health-related parameters and explore prediction results.
+
+## ✨ Key Features
+
+- **Cardiovascular Risk Prediction:** Estimates cardiovascular disease risk using trained machine learning models.
+- **Ensemble Learning:** Uses a five-model ensemble prediction approach.
+- **Explainable AI:** Integrates SHAP (SHapley Additive exPlanations) to explain individual predictions.
+- **Feature Importance:** Identifies important health indicators influencing model predictions.
+- **Risk Visualization:** Displays prediction probabilities and model-level results through interactive visualizations.
+- **Interactive Dashboard:** Provides a user-friendly interface built using Streamlit.
+- **Methodology:** Includes dedicated sections explaining the models, prediction process, and methodology.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Interface | Streamlit |
+| Machine Learning | LightGBM, XGBoost, Ensemble Learning |
+| Explainable AI | SHAP |
+| Data Processing | Pandas, NumPy |
+| Machine Learning Utilities | Scikit-learn |
+| Development Environment | Google Colab, Python |
+
+## ⚙️ System Workflow
+
+1. **Data Collection:** Uses cardiovascular health-related clinical and metabolic features.
+2. **Data Preprocessing:** Handles missing values, scaling, and feature preparation.
+3. **Model Development:** Trains and uses machine learning models for cardiovascular risk prediction.
+4. **Ensemble Prediction:** Combines model predictions to estimate individual risk.
+5. **Explainability:** Uses SHAP to identify the contribution of individual features.
+6. **Visualization:** Presents prediction results and explanations through the Streamlit application.
+
+## 🧠 Explainable AI (XAI)
+
+One of the main objectives of CardioSense AI is to make machine learning predictions more understandable.
+
+The project integrates SHAP to provide:
+
+- **Global Feature Importance:** Understands the overall influence of different features.
+- **Individual Prediction Explanations:** Identifies which factors contribute to a particular prediction.
+- **Visual Explanations:** Improves the interpretability of model outputs.
+
+## 📊 Application Modules
+
+| Module | Description |
+|---|---|
+| Dashboard | Provides an overview of the application. |
+| AI Models | Presents information about the machine learning models. |
+| Risk Calculator | Generates cardiovascular risk predictions. |
+| Explainability | Displays feature importance and individual prediction explanations. |
+| Methodology | Explains the overall workflow and implementation approach. |
+
+## 🚀 Installation and Execution
+
+### Prerequisites
+
+- Python 3.10 or compatible environment
+- pip package manager
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_LINK
 ```
-Examining the path of torch.classes raised:
-...
-RuntimeError: Tried to instantiate class '__path__._path' ...
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd CardioSense-AI
 ```
 
-This is a known Streamlit + PyTorch interaction: Streamlit's file
-watcher tries to introspect `torch.classes.__path__` for hot-reload
-purposes and torch's custom module loader doesn't support that
-introspection. It's caught and logged by Streamlit, not a crash —
-the app keeps running. If it bothers you, add this to
-`.streamlit/config.toml`:
-
-```toml
-[server]
-fileWatcherType = "none"
-```
-
-(This disables auto-reload-on-save, so only do this if that's an
-acceptable trade-off for you.)
-
-## Important — please re-test after this fix
-
-This container still has no network access, so I can't install and
-run streamlit/torch/lightgbm/xgboost/shap myself. The two bugs above
-were found from your actual traceback and are now fixed and
-syntax-checked, but please re-run to confirm:
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
-python test_prediction.py     # sanity-checks the predictor in isolation
+```
+
+### Step 4: Run the Application
+
+```bash
 streamlit run app.py
 ```
 
-If `shap` isn't installed, the rest of the app still works — the
-Explainability page's individual-prediction section will show a
-friendly warning instead of crashing.
+### Step 5: Open the Application
 
-## Project structure
+Open the local URL displayed in your terminal to access the application.
 
-```
-CardioSense-AI/
-├── app.py                    # Main Streamlit app (navigation + all 5 pages)
-├── requirements.txt
-├── .streamlit/config.toml
-├── app/
-│   ├── __init__.py
-│   ├── predictor.py          # UNCHANGED — your original prediction engine
-│   └── explainability.py     # NEW — SHAP + native feature importance
-├── models/                   # UNCHANGED model artifacts
-│   ├── lightgbm_model.txt
-│   ├── xgboost_model.json
-│   ├── feature_config.json
-│   ├── ensemble_config.json
-│   ├── pytorch_config.json
-│   └── pytorch/
-│       ├── ft_transformer.pt
-│       ├── saint.pt
-│       └── deep_tabular.pt
-├── preprocessing/             # UNCHANGED
-│   ├── imputer.pkl
-│   └── scaler.pkl
-├── assets/
-└── test_prediction.py         # UNCHANGED
-```
+**Note:** The project uses scikit-learn 1.6.1 for compatibility with its saved preprocessing objects.
+
+## 🎯 Project Objective
+
+The primary objective of CardioSense AI is to explore how Machine Learning and Explainable Artificial Intelligence can be combined to support cardiovascular disease risk assessment.
+
+By providing both predictions and explanations, the project aims to improve the transparency and interpretability of AI-based healthcare applications.
+
+## ⚠️ Disclaimer
+
+CardioSense AI is developed for academic and educational purposes only. Its predictions are not a substitute for professional medical advice, clinical diagnosis, or treatment.
+
+---
+
+### 👨‍💻 Developed as an Academic Machine Learning Project
+
+**CardioSense AI – Making Cardiovascular Risk Prediction More Explainable.**
